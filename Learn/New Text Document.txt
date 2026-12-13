@@ -25,4 +25,17 @@
     Common templete for the website for all pages
 
 6. @yield('title') - we can store particular web page's title here.
-  <main> @yield('content') </main> - A particular page's content can be stored here.
+  <main> @yield('content') </main> - A particular page's content can be stored here. (this should be in a blade file)
+
+7.After using @yield -
+             @extends('layouts.app')
+
+            @section('title', 'Student Page')
+
+            @section('content')
+
+                <h1>Student Page</h1>
+
+                <p>Welcome to Student Portal.</p>
+
+            @endsection 

@@ -1,0 +1,8 @@
+1. To connect with the database-
+    create a database first then go to .env file and then,
+                    DB_CONNECTION=mysql (by default it was sqlite)
+                    DB_HOST=127.0.0.1
+                    DB_PORT=3306
+                    DB_DATABASE=my_project (this is the database name)
+                    DB_USERNAME=root
+                    DB_PASSWORD=

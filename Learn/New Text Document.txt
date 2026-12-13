@@ -6,3 +6,9 @@
                     DB_DATABASE=my_project (this is the database name)
                     DB_USERNAME=root
                     DB_PASSWORD=
+
+2. to create by default database tables-
+      php artisan migrate
+
+
+3. 

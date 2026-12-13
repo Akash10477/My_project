@@ -1,0 +1,33 @@
+layouts/app.blade.php-
+  
+   <!DOCTYPE html>
+<html>
+<head>
+    <title>@yield('title')</title>
+</head>
+<body>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/students">Students</a>
+        <a href="/teachers">Teachers</a>
+     </nav>
+ <main>
+        @yield('content')
+    </main>
+
+ <footer>
+        <p>Copyright 2026</p>
+    </footer>
+
+</body>
+</html>
+
+student.blade.php-
+
+@extends('layouts.app)
+
+@section ('title', 'Student Profile')
+@section ('content')
+   <h1>Name: Akash </h1>
+   <h1>Department: CSE</h1>

@@ -31,3 +31,4 @@ student.blade.php-
 @section ('content')
    <h1>Name: Akash </h1>
    <h1>Department: CSE</h1>
+   @endsection

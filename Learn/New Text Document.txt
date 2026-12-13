@@ -11,4 +11,12 @@
       php artisan migrate
 
 
-3. 
+3. Php namespace resolver - it can import classes automaticly
+
+4. Forelse - (empty data handles)
+
+                    @forelse ($students as $student)
+                        <p>{{ $student }}</p>
+                    @empty
+                        <p>No students found!</p>
+                    @endforelse

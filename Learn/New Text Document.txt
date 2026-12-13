@@ -39,3 +39,14 @@
                 <p>Welcome to Student Portal.</p>
 
             @endsection 
+
+8. php artisan make:component StudentCard - Component er moddhe StudentCard file create and-
+        app/View/Components/StudentCard.php
+        resources/views/components/student-card.blade.php
+      
+
+      component syntax -
+      
+                StudentCard	   <x-student-card />
+                UserProfile	   <x-user-profile />
+                ProductCard   	<x-product-card />

@@ -32,3 +32,49 @@ student.blade.php-
    <h1>Name: Akash </h1>
    <h1>Department: CSE</h1>
    @endsection
+
+   ____________________________________
+
+
+    
+student.blade.php-
+
+    <h1>Student List</h1>
+
+    <x-student-card
+        name="Akash"
+        department="CSE"
+        id="202"
+    />
+
+    <x-student-card
+        name="Abdulla"
+        department="EEE"
+        id="203"
+    />
+
+    <x-student-card
+        name="Arman"
+        department="BBA"
+        id="204"
+    />
+
+
+public function __construct ($name, $department, $id)
+    {
+        $this->name = $name;
+        $this->department = $department;
+        $this->id = $id;
+    }
+public function render (): view {
+
+    return view (component.student-card)
+}
+
+
+   <div class="card">
+    <h2>{{ $name }}</h2>
+    <p>Department: {{ $department }}</p>
+    <p>Student ID: {{ $id }}</p>
+
+    </div>

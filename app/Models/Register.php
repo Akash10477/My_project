@@ -6,5 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class Register extends Model
 {
-protected $table = 'users'; 
+     protected $fillable = [
+        'email',
+         'phone',
+         'password',
+    ];
 }

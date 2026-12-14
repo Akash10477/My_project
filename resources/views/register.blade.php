@@ -26,7 +26,7 @@
 
 <div class="mb-3">
     <label class="form-label fw-semibold">Phone</label>
-    <input type="email" name="email" class="form-control form-control-lg" placeholder="Enter your email">
+    <input type="text" name="phone" class="form-control form-control-lg" placeholder="Enter your phone">
 </div>
 
 <div class="mb-4">

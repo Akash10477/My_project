@@ -73,7 +73,7 @@
 14. Model-এর নাম singular, আর Table-এর নাম plural।
   Example: Models/Student.php  and class Student extends Model   The table name would be students
 
-  
+15. File remain unchanged after migration.  
 
 
 

@@ -15,5 +15,10 @@ class RegisterController extends Controller {
              'password' => Hash::make($request->input('password')),
 
     ]);
+
+    return "Registration Successful.";
+    
     }
+
+    
 }

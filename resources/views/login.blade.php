@@ -20,7 +20,7 @@
 <form action="/login" method="POST">
  @csrf
 <div class="mb-3">
-    <label class="form-label fw-semibold"> Email Address </label>
+    <label class="form-label fw-semibold"> Email</label>
     <input type="email" name="email" class="form-control form-control-lg" placeholder="Enter your email">
 </div>
 

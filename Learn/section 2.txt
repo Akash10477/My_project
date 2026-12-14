@@ -78,3 +78,47 @@ public function render (): view {
     <p>Student ID: {{ $id }}</p>
 
     </div>
+
+    _____________________________________________
+
+
+    app/Http/Controllers/StudentController.php--
+  
+    public function index()
+    {
+        $students = [
+            [
+                'name' => 'Akash',
+                'department' => 'CSE',
+                'id' => 202
+            ],
+            [
+                'name' => 'Abdulla',
+                'department' => 'EEE',
+                'id' => 203
+            ],
+            [
+                'name' => 'Arman',
+                'department' => 'BBA',
+                'id' => 204
+            ]
+        ];
+
+        return view('student', compact('students'));  // student is indication student.blade.php
+    }
+
+
+resources/views/student.blade.php
+           <h1>Student List</h1>
+
+            @foreach ($students as $student)
+
+                <x-student-card
+                    :name="$student['name']"
+                    :department="$student['department']"
+                    :id="$student['id']"
+                />
+
+            @endforeach
+
+        @endsection

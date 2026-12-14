@@ -75,6 +75,8 @@
 
 15. File remain unchanged after migration.  
 
+16. use Illuminate\Database\Eloquent\Model;
+       Importing model class from the Laravel Eloquent
 
 
 

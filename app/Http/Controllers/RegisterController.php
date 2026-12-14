@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Hash;
 class RegisterController extends Controller {
     public function store(Request $request){
     
-    Register::create ([
+  Register::create ([
              'email' => $request->input('email'),
              'phone' => $request->input('phone'),
              'password' => Hash::make($request->input('password')),
@@ -17,7 +17,7 @@ class RegisterController extends Controller {
     ]);
 
     return "Registration Successful.";
-    
+
     }
 
     

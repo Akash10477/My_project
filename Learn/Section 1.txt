@@ -56,3 +56,26 @@
 
 10. public function store(Request $request)
    Laravel incoming request-এর object $request parameter-এ inject করে।
+
+
+11. - Migration — Table তৈরি ও structure manage করে
+    - Model — Database-এর নির্দিষ্ট Table-এর data নিয়ে কাজ করতে সাহায্য করে
+    - Eloquent ORM — PHP code দিয়ে Database-এর data create, read, update, delete করতে দেয়   
+
+12. By using Migartion file we can create database and edit it
+    php artisan make:migration create_students_table 
+            it will create a php file
+
+13. - migrate:rollback → সর্বশেষ Batch rollback
+    - migrate:reset → সব Batch rollback
+    - migrate:refresh → সব rollback করে আবার Migration চালায়            
+
+14. Model-এর নাম singular, আর Table-এর নাম plural।
+  Example: Models/Student.php  and class Student extends Model   The table name would be students
+
+  
+
+
+
+
+

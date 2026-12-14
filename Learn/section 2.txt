@@ -104,7 +104,7 @@ public function render (): view {
             ]
         ];
 
-        return view('student', compact('students'));  // student is indication student.blade.php
+        return view('student', compact('students'));  // student is indicating student.blade.php
     }
 
 
@@ -114,7 +114,7 @@ resources/views/student.blade.php
             @foreach ($students as $student)
 
                 <x-student-card
-                    :name="$student['name']"
+                    :name="$student['name']"  // :name indicating  php expression
                     :department="$student['department']"
                     :id="$student['id']"
                 />
@@ -122,3 +122,52 @@ resources/views/student.blade.php
             @endforeach
 
         @endsection
+
+
+        ____________________________________
+
+    <h1>Student Registration</h1>
+
+    <form action="/register" method="POST">
+
+        @csrf
+
+        <label>Name:</label>
+        <input type="text" name="name">
+
+        <br><br>
+
+        <label>Email:</label>
+        <input type="email" name="email">
+
+        <br><br>
+
+        <label>Department:</label>
+        <input type="text" name="department">
+
+        <br><br>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+
+Route/web.php- 
+    Route::get('/register', [StudentController::class, 'create']);
+    Route::post('/register', [StudentController::class, 'store']);        
+
+StudentController-
+
+       public function create()
+    {
+        return view('register');
+    }
+
+    public function store(Request $request)
+    {
+        $name = $request->input('name');
+        $email = $request->input('email');
+        $department = $request->input('department');
+
+        return "Name: $name, Email: $email, Department: $department";
+    }

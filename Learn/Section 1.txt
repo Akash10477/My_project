@@ -50,3 +50,9 @@
                 StudentCard	   <x-student-card />
                 UserProfile	   <x-user-profile />
                 ProductCard   	<x-product-card />
+
+9. use Illuminate\Http\Request; 
+    This is a class, which handles incoming http Request
+
+10. public function store(Request $request)
+   Laravel incoming request-এর object $request parameter-এ inject করে।

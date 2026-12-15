@@ -78,6 +78,28 @@
 16. use Illuminate\Database\Eloquent\Model;
        Importing model class from the Laravel Eloquent
 
+17. $students = Student::all();
+     Student is a class here which is calling students table from database
+
+18. To read data from database -
+        public function index()
+        {
+            $students = Student::all();
+
+            return view('students', compact('students'));
+        }         
+
+
+19. To show in a page-
+
+        @foreach ($students as $student)
+            <div>
+                <h3>{{ $student->name }}</h3>
+                <p>Email: {{ $student->email }}</p>
+                <p>Department: {{ $student->department }}</p>
+            </div>
+        @endforeach
+
 
 
 

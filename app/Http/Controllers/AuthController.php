@@ -24,8 +24,7 @@ public function showRegister(){
 
   if($data){
     if (Hash::check($password, $data->password)){
-    return "Login Successful!";
-
+     return redirect('/dashboard');
     }
       else{
             return "Wrong Password!";
@@ -35,4 +34,7 @@ else {
   return "No user found." ;
 }
  }   
+
+public fuction 
+
 }

@@ -112,13 +112,15 @@
 
 23. findorFail() and firstorFail() - if data doesn't exist it will return a 404 error.
 
-24. public function update()
+24. use App\Models\Student;
+
+public function update()
 {
     $student = Student::find(2);
 
-    $student->department = 'CSE';
-
-    $student->save();
+    $student->update([
+        'department' => 'CSE',
+    ]);
 
     return "Student Updated Successfully!";
 }

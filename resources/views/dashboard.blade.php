@@ -10,7 +10,7 @@
 <body class="bg-light">
 
     <div class="container mt-5">
-        <div class="card shadow border-0 rounded-4">
+        <div class="card shadow border-2 rounded-4">
             <div class="card-body p-5 text-center">
 
                 <h2 class="text-success fw-bold">Welcome to Dashboard!</h2>

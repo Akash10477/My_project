@@ -35,6 +35,8 @@ else {
 }
  }   
 
-public fuction 
+public function showDashboard(){
+   return view('dashboard');
+}
 
 }

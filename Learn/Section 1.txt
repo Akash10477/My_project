@@ -109,8 +109,11 @@
    here 'first()' returns the first value from the matched data
 
    but if we use get() instead of first() it will get us all matched values
-   
-      
+
+23. findorFail() and firstorFail() - if data doesn't exist it will return a 404 error.
+
+
+
 
 
 

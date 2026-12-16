@@ -101,7 +101,10 @@
         @endforeach
 
 20. find() - gives data based on primary key.
+   If the id no is not exist, it will return null
+    $student = Student::find(2);
 
+21.    
 
 
 

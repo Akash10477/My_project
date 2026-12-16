@@ -1,8 +1,10 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use App\Models\Register;
+
 
 class AuthController extends Controller
 {  
@@ -12,4 +14,25 @@ class AuthController extends Controller
 public function showRegister(){
       return view ('register');
     }
+
+ public function login (Request $request){
+
+ $email = $request->input('email');
+    $password = $request->input('password');
+
+    $data= Register::where('email', $email)->first();
+
+  if($data){
+    if (Hash::check($password, $data->password)){
+    return "Login Successful!";
+
+    }
+      else{
+            return "Wrong Password!";
+        }
+  } 
+else {
+  return "No user found." ;
+}
+ }   
 }

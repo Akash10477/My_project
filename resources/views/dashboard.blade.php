@@ -10,5 +10,20 @@
 <body class="bg-light">
 @include('layouts.navbar')
 
+<section class="py-5 bg-info">
+    <div class="container">
+    <div class="row align-items-center">
+    <div class="col-lg-11">
+
+<h1 class="fw-bold text-light"> Welcome to Dashboard!</h1>
+ 
+   <p class="text-light fs-5 mt-3">Hello! </p>
+<button class="btn btn-dark btn-lg mt-3"> Get Started</button>
+      </div>
+       </div>
+      </div>
+
+</section>
+
 </body>
 </html>

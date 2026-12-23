@@ -17,26 +17,30 @@
     <div class="card-body p-4">
 <h2 class="text-center mb-4 fw-bold text-success">Register Here!</h2>
 
-<form action="/register" method="POST">
- @csrf
-<div class="mb-3">
-    <label class="form-label fw-semibold"> Email</label>
-    <input type="email" name="email" class="form-control form-control-lg" placeholder="Enter your email">
-</div>
+<form action="register.php" method="POST" id="registerForm">
+@csrf
+            <div class="mb-3">
+             <label class="form-label">Email <span class="text-danger">*</span></label>
+              <input type="email" name="email" class="form-control" id="email" placeholder= "Enter your Email">
+             <small id="emailError" class="text-danger" style="font-size: 0.9rem;"></small>
+            </div>
 
-<div class="mb-3">
-    <label class="form-label fw-semibold">Phone</label>
-    <input type="text" name="phone" class="form-control form-control-lg" placeholder="Enter your phone">
-</div>
+            <div class="mb-3">
+                    <label class="form-label">Phone<span class="text-danger">*</span></label>
+                <input type="text" name="phone" id="phone" class="form-control" maxlength="11" inputmode="numeric" placeholder= "Enter your Phone">
+            <small id="phoneError" class="text-danger" style="font-size: 0.9rem;"></small>
+            </div>
 
-<div class="mb-4">
-    <label class="form-label fw-semibold"> Password </label>
-     <input type="password" name="password" class="form-control form-control-lg" placeholder="Enter your password">
-</div>
+             <div class="mb-3">
+               <label class="form-label">Password <span class="text-danger">*</span></label>
+                <input type="password" name="password" class="form-control" id="password" placeholder= "Enter your Password">
+            <small id="passwordError" class="text-danger" style="font-size: 0.9rem;"></small>
+            </div>
 
-    <button type="submit" class="btn btn-success btn-lg w-100"> Register </button>
-
-    </form>
+            <button type="submit" name="submit" class="btn btn-success w-25 d-block mx-auto py-2">
+   Register
+</button>
+        </form>
 
  </div>
   </div>

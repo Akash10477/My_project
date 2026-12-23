@@ -126,6 +126,9 @@ public function update()
 }
 this how we can update data
 
+25. asset() -
+ it creates accurate URL for files (javascript, css, image )
+
 
 
 

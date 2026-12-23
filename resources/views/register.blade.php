@@ -42,8 +42,7 @@
 </button>
         </form>
         <p class="text-center mt-3">Already have an account?
-    <a href="/" class="text-success text-decoration-none">Login</a>
-</p>
+    <a href="/" class="text-success text-decoration-none">Login</a></p>
 
  </div>
   </div>

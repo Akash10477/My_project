@@ -33,6 +33,8 @@
 </button>
 
     </form>
+    <p class="text-center mt-3"> No account yet?
+    <a href="/register" class="text-success text-decoration-none">Register</a></p>
 
  </div>
   </div>

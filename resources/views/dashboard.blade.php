@@ -25,5 +25,62 @@
 
 </section>
 
+<section class="py-5">
+<div class="container">
+ <h2 class="fw-bold mb-4">Dashboard Overview</h2>
+<div class="row">
+
+<div class="col-lg-4 mb-3">
+
+  <div class="card shadow border-0 rounded-3">
+   <div class="card-body p-4">
+    <h4 class="card-title fw-bold ">Profile</h4>
+   
+    <p class="card-text text-secondary">
+                View and manage your personal profile.</p>
+
+            <a href="" class="btn btn-success">
+                View Profile
+            </a>
+       </div>
+         </div>
+         </div>
+
+<div class="col-lg-4 mb-3">
+
+  <div class="card shadow border-0 rounded-3">
+   <div class="card-body p-4">
+    <h4 class="card-title fw-bold ">Settings</h4>
+   
+      <p class="card-text text-secondary">
+              Account settings</p>
+
+            <a href="" class="btn btn-success">
+               Go to Settings </a>
+       </div>
+         </div>
+         </div>
+
+            <div class="col-lg-4 mb-3">
+
+  <div class="card shadow border-0 rounded-3">
+   <div class="card-body p-4">
+    <h4 class="card-title fw-bold ">Activity</h4>
+   
+      <p class="card-text text-secondary">
+             Recent activity</p>
+
+            <a href="" class="btn btn-success">
+               Activity </a>
+       </div>
+         </div>
+         </div>
+
+        </div>
+
+    </div>
+
+</section>
+
 </body>
 </html>

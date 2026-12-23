@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,19 +16,21 @@
     <div class="card-body p-4">
 <h2 class="text-center mb-4 fw-bold text-success">  Login Here!</h2>
 
-<form action="/login" method="POST">
+<form action="/login" method="POST" id="loginForm">
  @csrf
-<div class="mb-3">
-    <label class="form-label fw-semibold"> Email</label>
-    <input type="email" name="email" class="form-control form-control-lg" placeholder="Enter your email">
-</div>
-
-<div class="mb-4">
-    <label class="form-label fw-semibold"> Password </label>
-     <input type="password" name="password" class="form-control form-control-lg" placeholder="Enter your password">
-</div>
-
-    <button type="submit" class="btn btn-success btn-lg w-100"> Login </button>
+ <div class="mb-3">
+             <label class="form-label">Email<span class="text-danger">*</span></label>
+              <input type="email" name="email" class="form-control" id="email" placeholder= "Enter your Email">
+             <small id="emailError" class="text-danger" style="font-size: 0.9rem;"></small>
+            </div>
+     <div class="mb-3">
+               <label class="form-label">Password <span class="text-danger">*</span></span></label>
+                <input type="password" name="password" class="form-control" id="password" placeholder= "Enter your Password">
+            <small id="passwordError" class="text-danger" style="font-size: 0.9rem;"></small>
+            </div>
+     <button type="submit" name="submit" class="btn btn-success w-25 d-block mx-auto py-2">
+    Login
+</button>
 
     </form>
 
@@ -38,6 +39,6 @@
  </div>
 </div>
  </div>
-
+<script src="{{ asset('js/login.js') }}"></script>
 </body>
 </html>

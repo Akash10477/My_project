@@ -17,7 +17,7 @@
     <div class="card-body p-4">
 <h2 class="text-center mb-4 fw-bold text-success">Register Here!</h2>
 
-<form action="register.php" method="POST" id="registerForm">
+<form action="/register" method="POST" id="registerForm">
 @csrf
             <div class="mb-3">
              <label class="form-label">Email <span class="text-danger">*</span></label>
@@ -41,12 +41,15 @@
    Register
 </button>
         </form>
+        <p class="text-center mt-3">Already have an account?
+    <a href="/" class="text-success text-decoration-none">Login</a>
+</p>
 
  </div>
   </div>
  </div>
 </div>
  </div>
-
+<script src="{{ asset('js/register.js') }}"></script>
 </body>
 </html>

@@ -2,86 +2,37 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Dashboard</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ asset('admin/css/styles.css') }}" rel="stylesheet">
 </head>
-<body class="bg-light">
-@include('layouts.navbar')
+<body class="sb-nav-fixed">
 
-<section class="py-5 bg-info">
-    <div class="container">
-    <div class="row align-items-center">
-    <div class="col-lg-11">
+<nav class="sb-topnav navbar navbar-dark bg-dark">
+        <a class="navbar-brand ps-3" href="/dashboard">Shop Admin</a>
+        <button class="btn btn-link text-white me-auto" id="sidebarToggle">☰</button>
+    </nav>
 
-<h1 class="fw-bold text-light"> Welcome to Dashboard!</h1>
- 
-   <p class="text-light fs-5 mt-3">Hello! </p>
-<button class="btn btn-dark btn-lg mt-3"> Get Started</button>
-      </div>
+    <div id="layoutSidenav">
+    <div id="layoutSidenav_nav">
+      <nav class="sb-sidenav sb-sidenav-dark">
+  <div class="sb-sidenav-menu">
+                    <div class="nav">
+      <a class="nav-link" href="/dashboard">Dashboard</a>
+  <a class="nav-link" href="#">Products</a>
+      <a class="nav-link" href="/">Visit Shop</a>
+    </div>
        </div>
-      </div>
-
-</section>
-
-<section class="py-5">
-<div class="container">
- <h2 class="fw-bold mb-4">Dashboard Overview</h2>
-<div class="row">
-
-<div class="col-lg-4 mb-3">
-
-  <div class="card shadow border-0 rounded-3">
-   <div class="card-body p-4">
-    <h4 class="card-title fw-bold ">Profile</h4>
-   
-    <p class="card-text text-secondary">
-                View and manage your personal profile.</p>
-
-            <a href="" class="btn btn-success">
-                View Profile
-            </a>
-       </div>
-         </div>
-         </div>
-
-<div class="col-lg-4 mb-3">
-
-  <div class="card shadow border-0 rounded-3">
-   <div class="card-body p-4">
-    <h4 class="card-title fw-bold ">Settings</h4>
-   
-      <p class="card-text text-secondary">
-              Account settings</p>
-
-            <a href="" class="btn btn-success">
-               Go to Settings </a>
-       </div>
-         </div>
-         </div>
-
-            <div class="col-lg-4 mb-3">
-
-  <div class="card shadow border-0 rounded-3">
-   <div class="card-body p-4">
-    <h4 class="card-title fw-bold ">Activity</h4>
-   
-      <p class="card-text text-secondary">
-             Recent activity</p>
-
-            <a href="" class="btn btn-success">
-               Activity </a>
-       </div>
-         </div>
-         </div>
-
+            </nav>
         </div>
 
+        <div id="layoutSidenav_content">
+            <main class="container-fluid p-4">
+                <h1>Dashboard</h1>
+            </main>
+        </div>
     </div>
 
-</section>
-
-@include('layouts.footer')
+    <script src="{{ asset('admin/js/scripts.js') }}"></script>
 </body>
 </html>

@@ -1,8 +1,18 @@
 document.getElementById("registerForm").addEventListener("submit", function(event) {
+   let name = document.getElementById("name").value;
 let email = document.getElementById("email").value;
   let phone = document.getElementById("phone").value;
  let password = document.getElementById("password").value;
 
+ if(name.trim() == "") {
+  document.getElementById("nameError").innerHTML = "Name is required.";
+event.preventDefault();
+  }
+else {
+   document.getElementById("nameError").innerHTML = "";
+ }
+
+ 
 if(email.trim() == "") {
   document.getElementById("emailError").innerHTML = "Email is required.";
 event.preventDefault();

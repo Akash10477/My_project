@@ -19,6 +19,15 @@
 
 <form action="/register" method="POST" id="registerForm">
 @csrf
+            @if ($errors->any())
+                <div class="alert alert-danger">{{ $errors->first() }}</div>
+            @endif
+
+           <div class="mb-3">
+             <label class="form-label">Name <span class="text-danger">*</span></label>
+              <input type="text" name="name" class="form-control" id="name" placeholder= "Enter your Name">
+             <small id="nameError" class="text-danger" style="font-size: 0.9rem;"></small>
+            </div>
             <div class="mb-3">
              <label class="form-label">Email <span class="text-danger">*</span></label>
               <input type="email" name="email" class="form-control" id="email" placeholder= "Enter your Email">
@@ -42,7 +51,7 @@
 </button>
         </form>
         <p class="text-center mt-3">Already have an account?
-    <a href="/" class="text-success text-decoration-none">Login</a></p>
+    <a href="/login" class="text-success text-decoration-none">Login</a></p>
 
  </div>
   </div>

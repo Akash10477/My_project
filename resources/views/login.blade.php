@@ -42,5 +42,11 @@
 </div>
  </div>
 <script src="{{ asset('js/login.js') }}"></script>
+ @if ($errors->any())
+<script>
+    
+    document.getElementById("passwordError").innerHTML = "Wrong Password";
+</script>
+@endif
 </body>
 </html>

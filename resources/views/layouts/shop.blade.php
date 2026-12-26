@@ -10,7 +10,16 @@
     <nav class="navbar navbar-light bg-light">
         <div class="container">
             <a class="navbar-brand" href="/">My Shop</a>
-            <a class="btn btn-outline-dark" href="/login">Login</a>
+           @auth
+    <form action="/logout" method="POST" class="d-flex align-items-center gap-2">
+        @csrf
+        <span>{{ Auth::user()->name }}</span>
+        <span></span>
+        <button class="btn btn-outline-dark">Logout</button>
+    </form>
+@else
+    <a class="btn btn-outline-dark" href="/login">Login</a>
+@endauth
         </div>
     </nav>
 

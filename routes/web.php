@@ -18,5 +18,7 @@ Route::get('/products/create', [ProductController::class, 'create'])->middleware
 Route::post('/products', [ProductController::class, 'store'])->middleware('auth');
 
 
-Route::get('/cart', [CartController::class, 'index']);
-Route::post('/cart/{product}', [CartController::class, 'add']);
+Route::get('/cart', [CartController::class, 'index'])->middleware('auth');
+Route::post('/cart/{product}', [CartController::class, 'add'])->middleware('auth');
+
+Route::post('/logout', [AuthController::class, 'logout']);

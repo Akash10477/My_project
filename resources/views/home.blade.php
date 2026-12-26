@@ -11,19 +11,18 @@
 
 <div class="container">
    <div class="row row-cols-2 row-cols-lg-4 g-4">
-@for ($i = 1; $i <= 12; $i++)
-    
-<div class="col">
-    <div class="card h-100 text-center">
-    <img class="card-img-top" src="https://dummyimage.com/450x300/dee2e6/6c757d.jpg" alt="Product">
-    <div class="card-body">
-                <h5>Product {{ $i }}</h5>
-    <p>৳5000</p>
-        <button class="btn btn-outline-dark">Add to cart</button>
+@foreach ($products as $product)
+    <div class="col">
+ <div class="card h-100 text-center">
+   <img src="{{ asset('storage/' . $product->image) }}" class="card-img-top" alt="{{ $product->name }}">
+      <div class="card-body">
+       <h5>{{ $product->name }}</h5>
+           <p>৳{{ $product->price }}</p>
+  <button class="btn btn-outline-dark">Add to cart</button>
+            </div>
         </div>
-        </div>
-        </div>
- @endfor
+    </div>
+@endforeach
         </div>
     </div>
 </section>

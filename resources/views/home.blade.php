@@ -17,8 +17,11 @@
    <img src="{{ asset('storage/' . $product->image) }}" class="card-img-top" alt="{{ $product->name }}">
       <div class="card-body">
        <h5>{{ $product->name }}</h5>
-           <p>৳{{ $product->price }}</p>
-  <button class="btn btn-outline-dark">Add to cart</button>
+           <p>Tk {{ $product->price }}</p>
+  <form action="/cart/{{ $product->id }}" method="POST">
+    @csrf
+    <button class="btn btn-outline-dark">Add to cart</button>
+</form>
             </div>
         </div>
     </div>

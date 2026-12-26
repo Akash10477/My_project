@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\CartController;
 
 Route::get('/', [ProductController::class, 'index']);
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -15,3 +16,7 @@ Route::get('/dashboard', [AuthController::class, 'showDashboard']);
 
 Route::get('/products/create', [ProductController::class, 'create'])->middleware('auth');
 Route::post('/products', [ProductController::class, 'store'])->middleware('auth');
+
+
+Route::get('/cart', [CartController::class, 'index']);
+Route::post('/cart/{product}', [CartController::class, 'add']);

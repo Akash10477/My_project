@@ -129,6 +129,8 @@ this how we can update data
 25. asset() -
  it creates accurate URL for files (javascript, css, image )
 
+ 26. @php $total = 0; @endphp write php in blade file.
+
 
 
 

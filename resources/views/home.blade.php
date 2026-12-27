@@ -4,8 +4,8 @@
 @section('content')
 
 <div class="container-fluid bg-light py-5 text-center">
-    <h1 class="display-5 fw-bold">Best Electronics Deals</h1>
-    <p class="lead mb-0">Find the latest gadgets at the best price</p>
+    <h1 class="display-5 fw-bold">Shop in style</h1>
+    <p class="lead mb-0">New Collections!</p>
 </div>
 
 <div class="container-fluid product py-5">

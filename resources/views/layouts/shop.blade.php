@@ -16,29 +16,11 @@
 </head>
 <body>
 
-    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
-        <div class="container">
-            <a class="navbar-brand fw-bold text-primary" href="/">My Shop</a>
-
-            @auth
-                <form action="/logout" method="POST" class="d-flex align-items-center gap-2">
-                    @csrf
-                    <span>{{ Auth::user()->name }}</span>
-                    <button class="btn btn-outline-primary btn-sm">Logout</button>
-                </form>
-            @else
-                <a class="btn btn-primary btn-sm" href="/login">Login</a>
-            @endauth
-        </div>
-    </nav>
+    @include('partials.shop-navbar')
 
     @yield('content')
 
-    <div class="container-fluid copyright py-4">
-        <div class="container text-center text-white">
-            &copy; 2026 My Shop.
-        </div>
-    </div>
+    @include('partials.shop-footer')
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>

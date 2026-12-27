@@ -131,7 +131,7 @@ this how we can update data
 
  26. @php $total = 0; @endphp write php in blade file.
 
-
+27. Middleware হলো Laravel-এর একটি Request Filter বা Security Gate।
 
 
 

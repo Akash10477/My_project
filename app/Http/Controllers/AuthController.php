@@ -24,7 +24,7 @@ class AuthController extends Controller
             'email'    => 'required|email',
             'password' => 'required',
    ]);
-if (Auth::attempt($data)) {
+       if (Auth::attempt($data)) {
             $request->session()->regenerate();
             return redirect('/');
         }

@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use App\Models\Register;
+use App\Models\Product;
+use App\Models\User;
 
 
 class AuthController extends Controller
@@ -15,9 +17,13 @@ class AuthController extends Controller
   public function showRegister() {
          return view('register');
       }
- public function showDashboard()  {
-         return view('dashboard');
-    }
+public function showDashboard()
+{
+    return view('dashboard', [
+        'totalProducts' => Product::count(),
+        'totalUsers'    => User::count(),
+    ]);
+}
 
  public function login(Request $request) {
         $data = $request->validate([

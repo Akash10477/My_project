@@ -3,7 +3,7 @@
 
 @section('content')
 
-<div class="container-fluid bg-light py-5 text-center">
+<div class="container-fluid bg-warning py-5 text-center">
     <h1 class="display-5 fw-bold">Shop in style</h1>
     <p class="lead mb-0">New Collections!</p>
 </div>

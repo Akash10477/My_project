@@ -9,11 +9,16 @@ use Illuminate\Support\Facades\Storage;
 class ProductController extends Controller
 {
 
-    public function index()
-    {
-        $products = Product::latest()->get();
-        return view('home', ['products' => $products]);
-    }
+    public function index(Request $request)
+{
+    $products = Product::when($request->q, function ($query, $q) {
+            $query->where('name', 'like', '%' . $q . '%');
+        })
+        ->latest()
+        ->get();
+
+    return view('home', ['products' => $products]);
+}
 
     public function manage()
     {

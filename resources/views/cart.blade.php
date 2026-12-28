@@ -102,9 +102,10 @@
             el.textContent = data.total;
         });
 
-        const badge = document.getElementById('cart-badge');
-        badge.textContent = data.count;
-        badge.classList.toggle('d-none', data.count === 0);
+        document.querySelectorAll('.cart-badge').forEach(function (badge) {
+    badge.textContent = data.count;
+    badge.classList.toggle('d-none', data.count === 0);
+});
     }
 
     

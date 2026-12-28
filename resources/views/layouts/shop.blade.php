@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'My Shop')</title>
-
+ 
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
@@ -27,5 +28,6 @@
     <script src="{{ asset('shop/lib/wow/wow.min.js') }}"></script>
     <script src="{{ asset('shop/lib/owlcarousel/owl.carousel.min.js') }}"></script>
     <script src="{{ asset('shop/js/main.js') }}"></script>
+    @stack('scripts')
 </body>
 </html>

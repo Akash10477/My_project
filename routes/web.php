@@ -22,3 +22,6 @@ Route::get('/cart', [CartController::class, 'index'])->middleware('auth');
 Route::post('/cart/{product}', [CartController::class, 'add'])->middleware('auth');
 
 Route::post('/logout', [AuthController::class, 'logout']);
+
+Route::patch('/cart/{cartItem}', [CartController::class, 'update'])->middleware('auth');
+Route::delete('/cart/{cartItem}', [CartController::class, 'destroy'])->middleware('auth');

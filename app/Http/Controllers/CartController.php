@@ -2,30 +2,67 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CartItem;
 use App\Models\Product;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request;
 
 class CartController extends Controller
 {
-  public function index()
+    public function index()
     {
-    $cart = session('cart', []);
-     return view('cart', ['cart' => $cart]);
+        $cartItems = CartItem::with('product')
+            ->where('user_id', Auth::id())
+            ->get();
+
+        return view('cart', ['cartItems' => $cartItems]);
     }
- 
- public function add(Product $product)
+
+    public function add(Product $product)
+    {
+        $item = CartItem::firstOrCreate(
+            ['user_id' => Auth::id(), 'product_id' => $product->id],
+            ['quantity' => 0]
+        );
+
+        $item->increment('quantity');
+
+        return back();
+    }
+
+    
+  public function update(Request $request, CartItem $cartItem)
 {
-    $cart = session('cart', []);
-    $quantity = ($cart[$product->id]['quantity'] ?? 0) + 1;
+    abort_if($cartItem->user_id !== Auth::id(), 403);
 
-    $cart[$product->id] = [
-        'name'     => $product->name,
-        'price'    => $product->price,
-        'image'    => $product->image,
-        'quantity' => $quantity,
-    ];
+    $request->validate([
+        'quantity' => 'required|integer|min:1|max:99',
+    ]);
 
-    session(['cart' => $cart]);
+    $cartItem->update(['quantity' => $request->quantity]);
 
-    return back();
+    return $this->cartData($cartItem);
+}
+
+public function destroy(CartItem $cartItem)
+{
+    abort_if($cartItem->user_id !== Auth::id(), 403);
+
+    $cartItem->delete();
+
+    return $this->cartData();
+}
+
+private function cartData($cartItem = null)
+{
+    $items = CartItem::with('product')
+        ->where('user_id', Auth::id())
+        ->get();
+
+    return response()->json([
+        'line_total' => $cartItem ? $cartItem->product->price * $cartItem->quantity : 0,
+        'total'      => $items->sum(fn ($i) => $i->product->price * $i->quantity),
+        'count'      => $items->sum('quantity'),
+    ]);
 }
 }

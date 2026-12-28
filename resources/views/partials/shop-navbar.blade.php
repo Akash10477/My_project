@@ -4,15 +4,18 @@
 
         <div class="d-flex align-items-center">
 
-            @php $cartCount = collect(session('cart', []))->sum('quantity'); @endphp
+@php
+    $cartCount = Auth::check()
+        ? \App\Models\CartItem::where('user_id', Auth::id())->sum('quantity')
+        : 0;
+@endphp
 
             <a href="/cart" class="btn btn-outline-primary btn-sm position-relative me-3">
                 <i class="fas fa-shopping-cart"></i>
-                @if ($cartCount > 0)
-                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                        {{ $cartCount }}
-                    </span>
-                @endif
+             <span id="cart-badge"
+      class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger {{ $cartCount > 0 ? '' : 'd-none' }}">
+    {{ $cartCount }}
+</span>
             </a>
 
             @auth

@@ -12,7 +12,7 @@ Route::get('/register', [AuthController::class, 'showRegister']);
 Route::post('/register', [RegisterController::class, 'store']);
 Route::post('/login', [AuthController::class, 'login']);
 
-Route::get('/dashboard', [AuthController::class, 'showDashboard']);
+Route::get('/dashboard', [AuthController::class, 'showDashboard'])->middleware('auth');
 
 Route::get('/products/create', [ProductController::class, 'create'])->middleware('auth');
 Route::post('/products', [ProductController::class, 'store'])->middleware('auth');

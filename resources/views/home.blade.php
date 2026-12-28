@@ -10,7 +10,7 @@
 
 <div class="container-fluid product py-5">
     <div class="container">
-        <h1 class="mb-4">Our Products</h1>
+        <h1 class="mb-4 fw-bold">Our Products</h1>
 
         <div class="row g-4">
             @foreach ($products as $product)

@@ -1,9 +1,9 @@
-<nav class="sb-sidenav sb-sidenav-dark">
+<nav class="sb-sidenav bg-secondary">
     <div class="sb-sidenav-menu">
         <div class="nav">
-            <a class="nav-link" href="/dashboard">Dashboard</a>
-            <a class="nav-link" href="/products/create">Products</a>
-            <a class="nav-link" href="/">Visit Shop</a>
+            <a class="nav-link text-white fw-bold" href="/dashboard">Dashboard</a>
+            <a class="nav-link text-white fw-bold" href="/products/create">Products</a>
+            <a class="nav-link text-white fw-bold" href="/">Visit Shop</a>
         </div>
     </div>
 </nav>

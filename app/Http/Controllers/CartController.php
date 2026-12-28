@@ -13,19 +13,19 @@ class CartController extends Controller
     }
  
  public function add(Product $product)
-    
-  {
-     $cart = session('cart', []);
-        $quantity = ($cart[$product->id]['quantity'] ?? 0) + 1;
+{
+    $cart = session('cart', []);
+    $quantity = ($cart[$product->id]['quantity'] ?? 0) + 1;
 
-        $cart[$product->id] = [
-            'name'     => $product->name,
-            'price'    => $product->price,
-            'quantity' => $quantity,
-        ];
+    $cart[$product->id] = [
+        'name'     => $product->name,
+        'price'    => $product->price,
+        'image'    => $product->image,
+        'quantity' => $quantity,
+    ];
 
-        session(['cart' => $cart]);
+    session(['cart' => $cart]);
 
-        return redirect('/cart');
-    }
+    return back();
+}
 }

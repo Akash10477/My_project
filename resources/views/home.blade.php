@@ -16,7 +16,7 @@
             @foreach ($products as $product)
                 <div class="col-md-6 col-lg-4 col-xl-3">
                     <div class="product-item rounded">
-                        <div class="product-item-inner border rounded">
+                        <div class="product-item-inner border rounded bg-light text-white">
 
                             <div class="product-item-inner-item">
                                 <img src="{{ asset('storage/' . $product->image) }}"
@@ -25,7 +25,7 @@
                                      alt="{{ $product->name }}">
                             </div>
 
-                            <div class="text-center rounded-bottom p-4">
+                            <div class="text-center rounded-bottom p-4" style="border-top: 1px solid #ddd;">
                                 <span class="d-block h4">{{ $product->name }}</span>
                                 <span class="text-primary fs-5 d-block mb-3">Tk {{ $product->price }}</span>
 

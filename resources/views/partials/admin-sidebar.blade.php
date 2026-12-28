@@ -2,7 +2,7 @@
     <div class="sb-sidenav-menu">
         <div class="nav">
             <a class="nav-link text-white fw-bold" href="/dashboard">Dashboard</a>
-            <a class="nav-link text-white fw-bold" href="/products/create">Products</a>
+            <a class="nav-link text-white fw-bold" href="/products">Products</a>
             <a class="nav-link text-white fw-bold" href="/">Visit Shop</a>
         </div>
     </div>

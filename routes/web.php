@@ -16,7 +16,8 @@ Route::get('/dashboard', [AuthController::class, 'showDashboard'])->middleware('
 
 Route::get('/products/create', [ProductController::class, 'create'])->middleware('auth');
 Route::post('/products', [ProductController::class, 'store'])->middleware('auth');
-
+Route::get('/products', [ProductController::class, 'manage'])->middleware('auth');
+Route::delete('/products/{product}', [ProductController::class, 'destroy'])->middleware('auth');
 
 Route::get('/cart', [CartController::class, 'index'])->middleware('auth');
 Route::post('/cart/{product}', [CartController::class, 'add'])->middleware('auth');

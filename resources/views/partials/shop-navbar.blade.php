@@ -17,16 +17,18 @@
     {{ $cartCount }}
 </span>
             </a>
-
+           
             @auth
-                <form action="/logout" method="POST" class="d-flex align-items-center gap-2">
-                    @csrf
-                    <span>{{ Auth::user()->name }}</span>
-                    <button class="btn btn-outline-primary btn-sm">Logout</button>
-                </form>
-            @else
-                <a class="btn btn-primary btn-sm" href="/login">Login</a>
-            @endauth
+    <form action="/logout" method="POST" class="d-flex align-items-center gap-2">
+        @csrf
+
+        <span>{{ Auth::user()->name }}</span>
+        <a class="btn btn-outline-primary btn-sm" href="/dashboard">Dashboard</a>
+        <button class="btn btn-outline-primary btn-sm">Logout</button>
+    </form>
+@else
+    <a class="btn btn-primary btn-sm" href="/login">Login</a>
+@endauth
         </div>
     </div>
 </nav>

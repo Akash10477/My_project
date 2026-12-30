@@ -114,6 +114,7 @@
             '<td>' + (i + 1) + '</td>' +
             '<td class="cat-name"></td>' +
             '<td class="text-end">' +
+               '<a class="btn btn-sm btn-outline-dark me-2" href="/categories/' + cat.id + '/attributes">Fields</a>' +
                 '<button class="btn btn-sm btn-outline-primary me-2 btn-rename">Rename</button>' +
                 '<button class="btn btn-sm btn-danger btn-delete">Delete</button>' +
             '</td>';

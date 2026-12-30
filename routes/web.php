@@ -8,6 +8,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Middleware\AdminOnly;
+use App\Http\Controllers\CategoryAttributeController;
 
 
 Route::get('/', [ProductController::class, 'index']);
@@ -34,6 +35,10 @@ Route::middleware(['auth', AdminOnly::class])->group(function () {
     Route::post('/categories', [CategoryController::class, 'store']);
     Route::patch('/categories/{category}', [CategoryController::class, 'update']);
     Route::delete('/categories/{category}', [CategoryController::class, 'destroy']);
+
+    Route::get('/categories/{category}/attributes', [CategoryAttributeController::class, 'index']);
+Route::post('/categories/{category}/attributes', [CategoryAttributeController::class, 'store']);
+Route::delete('/attributes/{attribute}', [CategoryAttributeController::class, 'destroy']);
 
 });
 

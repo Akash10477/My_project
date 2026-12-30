@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use App\Models\Category;
+use Illuminate\Validation\ValidationException;
 
 class ProductController extends Controller
 {
@@ -27,25 +29,65 @@ class ProductController extends Controller
     }
 
     public function create()
-    {
-        return view('product-create');
+{
+    return view('product-create', [
+        'categories' => Category::orderBy('name')->get(),
+    ]);
+}
+
+public function store(Request $request)
+{
+    $data = $request->validate([
+        'name'        => 'required|string|max:100',
+        'category_id' => 'required|exists:categories,id',
+        'price'       => 'required|numeric|min:1',
+        'quantity'    => 'required|integer|min:0',
+        'image'       => 'required|image|max:2048',
+    ], [
+        'category_id.required' => 'Please select a category.',
+    ]);
+
+   
+    $category = Category::with('fields')->findOrFail($data['category_id']);
+    $specs = [];
+
+    foreach ($category->fields as $field) {
+        $key   = 'specs.' . $field->id;
+        $value = trim((string) $request->input($key, ''));
+
+        if ($value === '') {
+            if ($field->is_required) {
+                throw ValidationException::withMessages([
+                    $key => $field->name . ' is required.',
+                ]);
+            }
+            continue;
+        }
+
+        if ($field->type === 'number' && !is_numeric($value)) {
+            throw ValidationException::withMessages([
+                $key => $field->name . ' must be a number.',
+            ]);
+        }
+
+        if ($field->type === 'select' && !in_array($value, $field->options ?? [])) {
+            throw ValidationException::withMessages([
+                $key => $field->name . ' has an invalid option.',
+            ]);
+        }
+
+        $specs[$field->name] = $value;
     }
 
-    public function store(Request $request)
-    {
-        $data = $request->validate([
-            'name'     => 'required',
-            'price'    => 'required|numeric|min:1',
-            'quantity' => 'required|integer|min:0',
-            'image'    => 'required|image|max:2048',
-        ]);
+    $data['image'] = $request->file('image')->store('products', 'public');
+    $data['specs'] = $specs ?: null;
 
-        $data['image'] = $request->file('image')->store('products', 'public');
+    Product::create($data);
 
-        Product::create($data);
+    session()->flash('success', 'Product added successfully');
 
-        return redirect('/products')->with('success', 'Product added successfully');
-    }
+    return response()->json(['redirect' => '/products']);
+}
 
     public function destroy(Product $product)
     {

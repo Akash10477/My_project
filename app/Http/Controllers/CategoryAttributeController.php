@@ -9,6 +9,10 @@ use Illuminate\Validation\Rule;
 
 class CategoryAttributeController extends Controller
 {
+    public function list(Category $category)
+{
+    return response()->json($category->fields()->orderBy('id')->get());
+}
     public function index(Category $category)
     {
         return view('category-attributes', [

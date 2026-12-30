@@ -39,6 +39,7 @@ Route::middleware(['auth', AdminOnly::class])->group(function () {
     Route::get('/categories/{category}/attributes', [CategoryAttributeController::class, 'index']);
 Route::post('/categories/{category}/attributes', [CategoryAttributeController::class, 'store']);
 Route::delete('/attributes/{attribute}', [CategoryAttributeController::class, 'destroy']);
+Route::get('/categories/{category}/fields', [CategoryAttributeController::class, 'list']);
 
 });
 

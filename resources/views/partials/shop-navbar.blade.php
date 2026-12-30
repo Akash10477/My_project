@@ -68,22 +68,27 @@
             </a>
         </div>
 
-        <div class="col-md-4 col-lg-6 text-center">
-            <form action="/" method="GET" class="position-relative ps-4">
-                <div class="d-flex border rounded-pill">
-                    <input
-                        class="form-control border-0 rounded-pill w-100 py-3"
-                        type="text"
-                        name="q"
-                        value="{{ request('q') }}"
-                        placeholder="Search products...">
+        
+<div class="col-md-4 col-lg-6 text-center">
 
-                    <button class="btn btn-primary rounded-pill py-3 px-5" style="border: 0;">
-                        <i class="fas fa-search"></i>
-                    </button>
-                </div>
-            </form>
-        </div>
+    <form action="/" method="GET" class="shop-search-form">
+
+        <input
+            type="text"
+            name="q"
+            value="{{ request('q') }}"
+            placeholder="Search for products..."
+            class="shop-search-input"
+        >
+
+        <button type="submit" class="shop-search-btn">
+            <i class="fas fa-search"></i>
+        </button>
+
+    </form>
+
+</div>
+
 
         <div class="col-md-4 col-lg-3 text-center text-lg-end">
             <a href="/cart" class="text-muted d-inline-flex align-items-center position-relative">

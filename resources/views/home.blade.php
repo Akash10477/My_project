@@ -3,10 +3,20 @@
 
 @section('content')
 
-<div class="container-fluid bg-warning py-5 text-center">
-    <h1 class="display-5 fw-bold">Shop in style</h1>
-    <p class="lead mb-0">New Collections!</p>
+
+<!-- Home Banner -->
+<div class="container-fluid px-0 mb-3">
+
+    <div class="home-banner">
+
+        <img src="{{ asset('images/home.jpg') }}"
+             class="img-fluid w-100"
+             alt="New Collections">
+
+    </div>
+
 </div>
+
 
 <div class="container-fluid product py-5">
     <div class="container">

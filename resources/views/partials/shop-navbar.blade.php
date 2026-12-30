@@ -9,40 +9,50 @@
     <div class="row gx-0 align-items-center">
         <div class="col-lg-6 text-lg-start">
             <div class="d-inline-flex align-items-center" style="height: 45px;">
-                <a href="#" class="text-muted me-2">Help</a><small> / </small>
+                <a href="/" class="text-muted me-2">Home</a><small> / </small>
                 <a href="#" class="text-muted mx-2">Support</a><small> / </small>
                 <a href="#" class="text-muted ms-2">Contact</a>
+
             </div>
         </div>
 
         <div class="col-lg-6 text-lg-end">
             <div class="d-inline-flex align-items-center" style="height: 45px;">
 
-                @auth
-                    <small class="text-muted me-3">
-                        <i class="fa fa-user me-1"></i>
-                        {{ Auth::user()->name }}
-                    </small>
+              @auth
+    <small class="text-muted me-3">
+        <i class="fa fa-user me-1"></i>
+        {{ Auth::user()->name }}
+    </small>
 
-                    {{-- Only Admin Can See Dashboard Link --}}
-                    @if (Auth::user()->is_admin)
-                        <a href="/dashboard" class="text-muted">
-                            <small>
-                                <i class="fa fa-home me-1"></i> My Dashboard
-                            </small>
-                        </a>
-                    @endif
+    {{-- Admin Dashboard --}}
+    @if (Auth::user()->is_admin)
+        <a href="/dashboard" class="text-muted me-3">
+            <small>
+                <i class="fa fa-home me-1"></i> My Dashboard
+            </small>
+        </a>
+    @endif
 
-                @else
-                    <a href="/login" class="text-muted me-2">
-                        <small>Login</small>
-                    </a>
-                    <small> / </small>
-                    <a href="/register" class="text-muted ms-2">
-                        <small>Register</small>
-                    </a>
-                @endauth
+    {{-- Logout Button --}}
+    <form action="/logout" method="POST" class="d-inline-block m-0">
+        @csrf
+        <button type="submit" class="btn btn-link text-muted p-0 text-decoration-none">
+            <small>
+                <i class="fas fa-power-off me-1"></i> Logout
+            </small>
+        </button>
+    </form>
 
+@else
+    <a href="/login" class="text-muted me-2">
+        <small>Login</small>
+    </a>
+    <small> / </small>
+    <a href="/register" class="text-muted ms-2">
+        <small>Register</small>
+    </a>
+@endauth
             </div>
         </div>
     </div>
@@ -66,8 +76,7 @@
                         type="text"
                         name="q"
                         value="{{ request('q') }}"
-                        placeholder="Search products..."
-                    >
+                        placeholder="Search products...">
 
                     <button class="btn btn-primary rounded-pill py-3 px-5" style="border: 0;">
                         <i class="fas fa-search"></i>
@@ -120,28 +129,11 @@
 
                 <div class="collapse navbar-collapse" id="navbarCollapse">
 
-                    <div class="navbar-nav me-auto py-0">
-                        <a href="/" class="nav-item nav-link {{ request()->is('/') ? 'active' : '' }}">
-                            Home
-                        </a>
-                    </div>
-
-                    @auth
-                        <form action="/logout" method="POST" class="mb-3 mb-lg-0">
-                            @csrf
-
-                            <button class="btn btn-secondary rounded-pill py-2 px-4">
-                                <i class="fas fa-sign-out-alt me-2"></i> Logout
-                            </button>
-                        </form>
-                    @else
-                        <a href="/login" class="btn btn-secondary rounded-pill py-2 px-4 mb-3 mb-lg-0">
-                            <i class="fas fa-sign-in-alt me-2"></i> Login
-                        </a>
-                    @endauth
 
                 </div>
             </nav>
         </div>
     </div>
 </div>
+
+

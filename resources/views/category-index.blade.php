@@ -22,7 +22,7 @@
             <table class="table table-hover align-middle mb-0">
                 <thead>
                     <tr>
-                        <th>#</th>
+                        <th>Sl.</th>
                         <th>Category name</th>
                         <th class="text-end">Action</th>
                     </tr>
@@ -36,7 +36,7 @@
 @push('scripts')
 <script>
     let categories = @json($categories);
-
+    let editingId = null;
     const token     = document.querySelector('meta[name="csrf-token"]').content;
     const tableBody = document.getElementById('category-body');
     const message   = document.getElementById('message');
@@ -74,31 +74,57 @@
     }
 
     function render() {
-        tableBody.innerHTML = '';
+    tableBody.innerHTML = '';
 
-        if (categories.length === 0) {
-            tableBody.innerHTML =
-                '<tr><td colspan="3" class="text-center text-muted">No categories yet.</td></tr>';
+    if (categories.length === 0) {
+        tableBody.innerHTML =
+            '<tr><td colspan="3" class="text-center text-muted">No categories yet.</td></tr>';
+        return;
+    }
+
+    categories.forEach(function (cat, i) {
+        const tr = document.createElement('tr');
+
+        if (cat.id === editingId) {
+            tr.innerHTML =
+                '<td>' + (i + 1) + '</td>' +
+                '<td><input type="text" class="form-control form-control-sm edit-input" maxlength="50"></td>' +
+                '<td class="text-end">' +
+                    '<button class="btn btn-sm btn-success me-2 btn-save">Save</button>' +
+                    '<button class="btn btn-sm btn-outline-secondary btn-cancel">Cancel</button>' +
+                '</td>';
+
+            const input = tr.querySelector('.edit-input');
+            input.value = cat.name;
+
+            tr.querySelector('.btn-save').addEventListener('click', function () { saveEdit(cat, input.value); });
+            tr.querySelector('.btn-cancel').addEventListener('click', cancelEdit);
+            input.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter')  { saveEdit(cat, input.value); }
+                if (e.key === 'Escape') { cancelEdit(); }
+            });
+
+            tableBody.appendChild(tr);
+            input.focus();
+            input.select();
             return;
         }
 
-        categories.forEach(function (cat, i) {
-            const tr = document.createElement('tr');
-            tr.innerHTML =
-                '<td>' + (i + 1) + '</td>' +
-                '<td class="cat-name"></td>' +
-                '<td class="text-end">' +
-                    '<button class="btn btn-sm btn-outline-primary me-2 btn-rename">Rename</button>' +
-                    '<button class="btn btn-sm btn-danger btn-delete">Delete</button>' +
-                '</td>';
+        tr.innerHTML =
+            '<td>' + (i + 1) + '</td>' +
+            '<td class="cat-name"></td>' +
+            '<td class="text-end">' +
+                '<button class="btn btn-sm btn-outline-primary me-2 btn-rename">Rename</button>' +
+                '<button class="btn btn-sm btn-danger btn-delete">Delete</button>' +
+            '</td>';
 
-            tr.querySelector('.cat-name').textContent = cat.name;
-            tr.querySelector('.btn-rename').addEventListener('click', function () { renameCategory(cat); });
-            tr.querySelector('.btn-delete').addEventListener('click', function () { deleteCategory(cat); });
+        tr.querySelector('.cat-name').textContent = cat.name;
+        tr.querySelector('.btn-rename').addEventListener('click', function () { startEdit(cat); });
+        tr.querySelector('.btn-delete').addEventListener('click', function () { deleteCategory(cat); });
 
-            tableBody.appendChild(tr);
-        });
-    }
+        tableBody.appendChild(tr);
+    });
+      }
 
     function addCategory() {
         send('POST', '/categories', { name: nameInput.value })
@@ -112,19 +138,40 @@
             .catch(function (err) { showMessage(err.message, 'danger'); });
     }
 
-    function renameCategory(cat) {
-        const newName = prompt('New name for this category:', cat.name);
-        if (newName === null || newName.trim() === '') { return; }
 
-        send('PATCH', '/categories/' + cat.id, { name: newName })
-            .then(function (updated) {
-                cat.name = updated.name;
-                sortCategories();
-                render();
-                showMessage('Category renamed.', 'success');
-            })
-            .catch(function (err) { showMessage(err.message, 'danger'); });
+        function startEdit(cat) {
+    editingId = cat.id;
+    render();
+             }
+
+   function cancelEdit() {
+    editingId = null;
+    render();
+          }
+
+     function saveEdit(cat, newName) {
+    newName = newName.trim();
+
+    if (newName === '') {
+        showMessage('Category name cannot be empty.', 'danger');
+        return;
     }
+    if (newName === cat.name) {
+        cancelEdit();
+        return;
+    }
+
+    send('PATCH', '/categories/' + cat.id, { name: newName })
+        .then(function (updated) {
+            cat.name = updated.name;
+            editingId = null;
+            sortCategories();
+            render();
+            showMessage('Category renamed.', 'success');
+        })
+        .catch(function (err) { showMessage(err.message, 'danger'); });
+}
+    
 
     function deleteCategory(cat) {
         if (!confirm('Delete "' + cat.name + '"?')) { return; }

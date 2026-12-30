@@ -4,15 +4,11 @@
 
 @section('content')
 
-
-<!-- Home Banner -->
 <div class="container-fluid px-0 mb-3">
 
     <div class="home-banner">
 
-        <img src="{{ asset('images/home.jpg') }}"
-             class="img-fluid w-100"
-             alt="New Collections">
+        <img src="{{ asset('images/home.jpg') }}"class="img-fluid w-100" alt="New Collections">
 
     </div>
 
@@ -48,7 +44,6 @@
         </div>
 
 
-        {{-- Product List --}}
         <div class="row g-4">
 
             @forelse ($products as $product)
@@ -75,7 +70,7 @@
                             </div>
 
 
-                            {{-- Product Details --}}
+                           
                             <div class="text-center rounded-bottom p-4"
                                  style="border-top: 1px solid #ddd;">
 
@@ -103,7 +98,7 @@
                                 </span>
 
 
-                                {{-- Stock Checking --}}
+                             
 
                                 @if ($product->quantity > 0)
 

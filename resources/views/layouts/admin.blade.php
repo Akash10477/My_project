@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Dashboard')</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <link href="{{ asset('admin/css/styles.css') }}" rel="stylesheet">
 </head>
 <body class="sb-nav-fixed">
@@ -23,5 +24,6 @@
     </div>
 
     <script src="{{ asset('admin/js/scripts.js') }}"></script>
+    @stack('scripts')
 </body>
 </html>

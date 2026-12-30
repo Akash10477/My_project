@@ -1,3 +1,4 @@
+
 @php
     $cartCount = Auth::check()
         ? \App\Models\CartItem::where('user_id', Auth::id())->sum('quantity')
@@ -16,13 +17,32 @@
 
         <div class="col-lg-6 text-lg-end">
             <div class="d-inline-flex align-items-center" style="height: 45px;">
+
                 @auth
-                    <small class="text-muted me-3"><i class="fa fa-user me-1"></i> {{ Auth::user()->name }}</small>
-                    <a href="/dashboard" class="text-muted"><small><i class="fa fa-home me-1"></i> My Dashboard</small></a>
+                    <small class="text-muted me-3">
+                        <i class="fa fa-user me-1"></i>
+                        {{ Auth::user()->name }}
+                    </small>
+
+                    {{-- Only Admin Can See Dashboard Link --}}
+                    @if (Auth::user()->is_admin)
+                        <a href="/dashboard" class="text-muted">
+                            <small>
+                                <i class="fa fa-home me-1"></i> My Dashboard
+                            </small>
+                        </a>
+                    @endif
+
                 @else
-                    <a href="/login" class="text-muted me-2"><small>Login</small></a><small> / </small>
-                    <a href="/register" class="text-muted ms-2"><small>Register</small></a>
+                    <a href="/login" class="text-muted me-2">
+                        <small>Login</small>
+                    </a>
+                    <small> / </small>
+                    <a href="/register" class="text-muted ms-2">
+                        <small>Register</small>
+                    </a>
                 @endauth
+
             </div>
         </div>
     </div>
@@ -41,8 +61,14 @@
         <div class="col-md-4 col-lg-6 text-center">
             <form action="/" method="GET" class="position-relative ps-4">
                 <div class="d-flex border rounded-pill">
-                    <input class="form-control border-0 rounded-pill w-100 py-3" type="text"
-                           name="q" value="{{ request('q') }}" placeholder="Search products...">
+                    <input
+                        class="form-control border-0 rounded-pill w-100 py-3"
+                        type="text"
+                        name="q"
+                        value="{{ request('q') }}"
+                        placeholder="Search products..."
+                    >
+
                     <button class="btn btn-primary rounded-pill py-3 px-5" style="border: 0;">
                         <i class="fas fa-search"></i>
                     </button>
@@ -52,8 +78,13 @@
 
         <div class="col-md-4 col-lg-3 text-center text-lg-end">
             <a href="/cart" class="text-muted d-inline-flex align-items-center position-relative">
-                <span class="rounded-circle btn-md-square border"><i class="fas fa-shopping-cart"></i></span>
-                <span class="cart-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger {{ $cartCount > 0 ? '' : 'd-none' }}">{{ $cartCount }}</span>
+                <span class="rounded-circle btn-md-square border">
+                    <i class="fas fa-shopping-cart"></i>
+                </span>
+
+                <span class="cart-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger {{ $cartCount > 0 ? '' : 'd-none' }}">
+                    {{ $cartCount }}
+                </span>
             </a>
         </div>
     </div>
@@ -72,23 +103,33 @@
 
                 <a href="/cart" class="btn btn-secondary position-relative ms-auto me-3 d-lg-none">
                     <i class="fas fa-shopping-cart"></i>
-                    <span class="cart-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger {{ $cartCount > 0 ? '' : 'd-none' }}">{{ $cartCount }}</span>
+
+                    <span class="cart-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger {{ $cartCount > 0 ? '' : 'd-none' }}">
+                        {{ $cartCount }}
+                    </span>
                 </a>
 
-                <button class="navbar-toggler" type="button"
-                        data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarCollapse"
+                >
                     <span class="fa fa-bars fa-1x"></span>
                 </button>
 
                 <div class="collapse navbar-collapse" id="navbarCollapse">
+
                     <div class="navbar-nav me-auto py-0">
-                        <a href="/" class="nav-item nav-link {{ request()->is('/') ? 'active' : '' }}">Home</a>
-                        
+                        <a href="/" class="nav-item nav-link {{ request()->is('/') ? 'active' : '' }}">
+                            Home
+                        </a>
                     </div>
 
                     @auth
                         <form action="/logout" method="POST" class="mb-3 mb-lg-0">
                             @csrf
+
                             <button class="btn btn-secondary rounded-pill py-2 px-4">
                                 <i class="fas fa-sign-out-alt me-2"></i> Logout
                             </button>
@@ -98,6 +139,7 @@
                             <i class="fas fa-sign-in-alt me-2"></i> Login
                         </a>
                     @endauth
+
                 </div>
             </nav>
         </div>

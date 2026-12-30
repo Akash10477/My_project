@@ -12,7 +12,7 @@ use App\Http\Controllers\CategoryAttributeController;
 
 
 Route::get('/', [ProductController::class, 'index']);
-
+Route::get('/product/{product}', [ProductController::class, 'show']);
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::get('/register', [AuthController::class, 'showRegister']);

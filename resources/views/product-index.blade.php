@@ -21,6 +21,8 @@
                             <th>#</th>
                             <th>Image</th>
                             <th>Name</th>
+                            <th>Category</th>
+                            <th>Details</th>
                             <th>Price</th>
                             <th>Quantity</th>
                             <th class="text-end">Action</th>
@@ -38,6 +40,14 @@
                                          alt="{{ $product->name }}">
                                 </td>
                                 <td>{{ $product->name }}</td>
+                                <td>{{ $product->category->name ?? '—' }}</td>
+                            <td>
+                                @forelse ($product->specs ?? [] as $label => $value)
+                                    <span class="badge bg-light text-dark border me-1">{{ $label }}: {{ $value }}</span>
+                                @empty
+                                    <span class="text-muted">—</span>
+                                @endforelse
+                            </td>
                                 <td>Tk {{ $product->price }}</td>
                                 <td>
                                     @if ($product->quantity > 0)

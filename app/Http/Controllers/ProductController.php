@@ -13,20 +13,35 @@ class ProductController extends Controller
 
     public function index(Request $request)
 {
-    $products = Product::when($request->q, function ($query, $q) {
+    $products = Product::with('category')
+        ->when($request->q, function ($query, $q) {
             $query->where('name', 'like', '%' . $q . '%');
+        })
+        ->when($request->category, function ($query, $categoryId) {
+            $query->where('category_id', $categoryId);
         })
         ->latest()
         ->get();
 
-    return view('home', ['products' => $products]);
+    return view('home', [
+        'products'   => $products,
+        'categories' => Category::orderBy('name')->get(),
+    ]);
 }
 
-    public function manage()
-    {
-        $products = Product::latest()->get();
-        return view('product-index', ['products' => $products]);
-    }
+public function manage()
+{
+    $products = Product::with('category')->latest()->get();
+
+    return view('product-index', ['products' => $products]);
+}
+
+public function show(Product $product)
+{
+    $product->load('category');
+
+    return view('product-show', ['product' => $product]);
+}
 
     public function create()
 {

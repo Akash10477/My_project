@@ -6,8 +6,12 @@
         <h1 class="mb-0">{{ $category->name }} &mdash; Product Fields</h1>
         <a href="/categories" class="btn btn-outline-secondary">&larr; Back to Categories</a>
     </div>
+
+    <p class="text-muted mb-1">
+        <strong>Spec</strong> = one fixed value for the whole product (Brand, Material).
+    </p>
     <p class="text-muted mb-4">
-        These fields will appear in the product form when you pick this category.
+        <strong>Variant</strong> = the customer chooses it (Size, Color). Each combination gets its own stock and price.
     </p>
 
     <div id="message"></div>
@@ -21,6 +25,13 @@
                 <input type="text" id="field-name" class="form-control" placeholder="e.g. Size, RAM, Color">
             </div>
 
+            <div class="form-check mb-3">
+                <input type="checkbox" id="field-variant" class="form-check-input">
+                <label for="field-variant" class="form-check-label">
+                    Customer chooses this (Variant), e.g. Size, Color
+                </label>
+            </div>
+
             <div class="mb-3">
                 <label class="form-label">Type</label>
                 <select id="field-type" class="form-select">
@@ -31,7 +42,7 @@
             </div>
 
             <div class="mb-3 d-none" id="options-box">
-                <label class="form-label">Dropdown options</label>
+                <label class="form-label">Options</label>
                 <input type="text" id="field-options" class="form-control" placeholder="e.g. S, M, L, XL">
                 <div class="form-text">Separate the options with commas.</div>
             </div>
@@ -51,6 +62,7 @@
                 <thead>
                     <tr>
                         <th>Field name</th>
+                        <th>Kind</th>
                         <th>Type</th>
                         <th>Options</th>
                         <th>Required</th>
@@ -67,6 +79,7 @@
 <script>
     let fields = @json($fields);
     const categoryId = {{ $category->id }};
+    const parentName = @json($parentName);
 
     const token         = document.querySelector('meta[name="csrf-token"]').content;
     const tableBody     = document.getElementById('field-body');
@@ -76,6 +89,7 @@
     const optionsInput  = document.getElementById('field-options');
     const optionsBox    = document.getElementById('options-box');
     const requiredInput = document.getElementById('field-required');
+    const variantInput  = document.getElementById('field-variant');
 
     const typeLabels = { text: 'Text', number: 'Number', select: 'Dropdown' };
 
@@ -106,8 +120,21 @@
         message.firstChild.textContent = text;
     }
 
-    typeInput.addEventListener('change', function () {
+    function updateOptionsBox() {
         optionsBox.classList.toggle('d-none', typeInput.value !== 'select');
+    }
+
+    typeInput.addEventListener('change', updateOptionsBox);
+
+ 
+    variantInput.addEventListener('change', function () {
+        if (variantInput.checked) {
+            typeInput.value = 'select';
+            typeInput.disabled = true;
+        } else {
+            typeInput.disabled = false;
+        }
+        updateOptionsBox();
     });
 
     function render() {
@@ -115,27 +142,43 @@
 
         if (fields.length === 0) {
             tableBody.innerHTML =
-                '<tr><td colspan="5" class="text-center text-muted">No fields yet. Add the first one above.</td></tr>';
+                '<tr><td colspan="6" class="text-center text-muted">No fields yet. Add the first one above.</td></tr>';
             return;
         }
 
         fields.forEach(function (f) {
             const tr = document.createElement('tr');
+            const inherited = f.category_id !== categoryId;
+
             tr.innerHTML =
-                '<td class="f-name fw-bold"></td>' +
+                '<td><span class="f-name fw-bold"></span></td>' +
+                '<td class="f-kind"></td>' +
                 '<td class="f-type"></td>' +
                 '<td class="f-options"></td>' +
                 '<td class="f-required"></td>' +
-                '<td class="text-end"><button class="btn btn-sm btn-danger btn-delete">Delete</button></td>';
+                '<td class="text-end f-action"></td>';
 
-            tr.querySelector('.f-name').textContent = f.name;
+            const nameCell = tr.querySelector('.f-name');
+            nameCell.textContent = f.name;
+
+            if (inherited) {
+                const tag = document.createElement('span');
+                tag.className = 'badge bg-light text-dark border ms-2';
+                tag.textContent = 'from ' + parentName;
+                nameCell.parentNode.appendChild(tag);
+            }
+
+            tr.querySelector('.f-kind').innerHTML = f.is_variant
+                ? '<span class="badge bg-info text-dark">Variant</span>'
+                : '<span class="badge bg-secondary">Spec</span>';
+
             tr.querySelector('.f-type').textContent = typeLabels[f.type];
 
             const optionsCell = tr.querySelector('.f-options');
             if (f.type === 'select' && f.options) {
                 f.options.forEach(function (o) {
                     const badge = document.createElement('span');
-                    badge.className = 'badge bg-secondary me-1';
+                    badge.className = 'badge bg-light text-dark border me-1';
                     badge.textContent = o;
                     optionsCell.appendChild(badge);
                 });
@@ -147,9 +190,14 @@
                 ? '<span class="badge bg-danger">Required</span>'
                 : '<span class="text-muted">Optional</span>';
 
-            tr.querySelector('.btn-delete').addEventListener('click', function () {
-                deleteField(f);
-            });
+
+            if (!inherited) {
+                const btn = document.createElement('button');
+                btn.className = 'btn btn-sm btn-danger';
+                btn.textContent = 'Delete';
+                btn.addEventListener('click', function () { deleteField(f); });
+                tr.querySelector('.f-action').appendChild(btn);
+            }
 
             tableBody.appendChild(tr);
         });
@@ -160,13 +208,17 @@
             name: nameInput.value,
             type: typeInput.value,
             options: optionsInput.value,
-            is_required: requiredInput.checked
+            is_required: requiredInput.checked,
+            is_variant: variantInput.checked
         })
         .then(function (field) {
             fields.push(field);
             nameInput.value = '';
             optionsInput.value = '';
             requiredInput.checked = false;
+            variantInput.checked = false;
+            typeInput.disabled = false;
+            updateOptionsBox();
             render();
             showMessage('Field added.', 'success');
         })

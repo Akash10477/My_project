@@ -11,9 +11,20 @@ use App\Models\User;
 
 class AuthController extends Controller
 {
-  public function showLogin() {
-      return view('login');
+  public function showLogin()
+{
+    if (Auth::check()) {
+
+        if (Auth::user()->is_admin) {
+            return redirect('/dashboard');
+        }
+
+        return redirect('/');
+
     }
+
+    return view('login');
+}
   public function showRegister() {
          return view('register');
       }
@@ -25,18 +36,35 @@ public function showDashboard()
     ]);
 }
 
- public function login(Request $request) {
-        $data = $request->validate([
-            'email'    => 'required|email',
-            'password' => 'required',
-   ]);
-       if (Auth::attempt($data)) {
-            $request->session()->regenerate();
+public function login(Request $request)
+{
+    $data = $request->validate([
+        'email'    => 'required|email',
+        'password' => 'required',
+    ]);
+
+    if (Auth::attempt($data)) {
+
+        $request->session()->regenerate();
+
+        // Check Admin or Normal User
+
+        if (Auth::user()->is_admin) {
+
+            return redirect('/dashboard');
+
+        } else {
+
             return redirect('/');
+
         }
-return back()->withErrors(['email' => 'Wrong information']);
+
     }
 
+    return back()->withErrors([
+        'email' => 'Wrong information'
+    ]);
+}
 public function logout(Request $request)
  {  Auth::logout();
      $request->session()->invalidate();

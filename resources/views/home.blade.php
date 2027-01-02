@@ -91,37 +91,33 @@
                                 </a>
 
 
-                                <span class="text-primary fs-5 d-block mb-3">
+                                @php
+    [$low, $high] = $product->priceRange();
+@endphp
 
-                                    Tk {{ $product->price }}
+<div class="mb-3">
+    @if ($product->hasVariants())
+        <span class="text-primary fs-5">{{ $low === $high ? '' : 'From ' }}Tk {{ $low }}</span>
+    @elseif ($product->isOnSale())
+        <span class="text-danger fs-5 fw-bold">Tk {{ $product->sale_price }}</span>
+        <small class="text-muted text-decoration-line-through ms-1">Tk {{ $product->price }}</small>
+    @else
+        <span class="text-primary fs-5">Tk {{ $product->price }}</span>
+    @endif
+</div>
 
-                                </span>
-
-
-                             
-
-                                @if ($product->quantity > 0)
-
-                                    <form action="/cart/{{ $product->id }}" method="POST">
-
-                                        @csrf
-
-                                        <button class="btn btn-primary rounded-pill py-2 px-4">
-
-                                            <i class="fas fa-shopping-cart me-2"></i>
-                                            Add To Cart
-
-                                        </button>
-
-                                    </form>
-
-                                @else
-
-                                    <span class="badge bg-danger py-2 px-3">
-                                        Out of stock
-                                    </span>
-
-                                @endif
+@if ($product->quantity <= 0)
+    <span class="badge bg-danger py-2 px-3">Out of stock</span>
+@elseif ($product->hasVariants())
+    <a href="/product/{{ $product->id }}" class="btn btn-outline-primary rounded-pill py-2 px-4">
+        Select options
+    </a>
+@else
+    <button type="button" class="btn btn-primary rounded-pill py-2 px-4 js-add-to-cart"
+            data-product="{{ $product->id }}">
+        <i class="fas fa-shopping-cart me-2"></i> Add To Cart
+    </button>
+@endif
 
 
                             </div>

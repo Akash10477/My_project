@@ -29,4 +29,39 @@ class Product extends Model
     {
         return $this->hasMany(ProductVariant::class);
     }
+
+    public function hasVariants(): bool
+    {
+        return $this->relationLoaded('variants')
+            ? $this->variants->isNotEmpty()
+            : $this->variants()->exists();
+    }
+
+    public function isOnSale(): bool
+    {
+        return $this->sale_price && $this->sale_price < $this->price;
+    }
+
+   
+    public function priceFor(?ProductVariant $variant = null): int
+    {
+        if ($variant && $variant->price) {
+            return $variant->price;
+        }
+
+        return $this->sale_price ?: $this->price;
+    }
+
+    public function priceRange(): array
+    {
+        if (!$this->hasVariants()) {
+            $price = $this->priceFor();
+
+            return [$price, $price];
+        }
+
+        $prices = $this->variants->map(fn ($v) => $this->priceFor($v));
+
+        return [$prices->min(), $prices->max()];
+    }
 }

@@ -11,4 +11,14 @@ class ProductVariant extends Model
     protected $casts = [
         'options' => 'array',
     ];
+
+    public function product()
+    {
+        return $this->belongsTo(Product::class);
+    }
+
+    public function getLabelAttribute(): string
+    {
+        return implode(' / ', array_values($this->options ?? []));
+    }
 }

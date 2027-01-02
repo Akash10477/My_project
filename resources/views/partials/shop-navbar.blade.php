@@ -20,6 +20,19 @@
             <div class="d-inline-flex align-items-center" style="height: 45px;">
 
               @auth
+
+                {{-- Cart Icon --}}
+    <a href="/cart" class="text-muted me-3 position-relative">
+
+        <i class="fas fa-shopping-cart fa-lg"></i>
+
+        <span class="cart-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger {{ $cartCount > 0 ? '' : 'd-none' }}">
+            {{ $cartCount }}
+        </span>
+
+    </a>
+
+    {{-- User Name --}}
     <small class="text-muted me-3">
         <i class="fa fa-user me-1"></i>
         {{ Auth::user()->name }}
@@ -27,11 +40,13 @@
 
     {{-- Admin Dashboard --}}
     @if (Auth::user()->is_admin)
+
         <a href="/dashboard" class="text-muted me-3">
             <small>
                 <i class="fa fa-home me-1"></i> My Dashboard
             </small>
         </a>
+
     @endif
 
     {{-- Logout Button --}}
@@ -71,6 +86,8 @@
         
 <div class="col-md-4 col-lg-6 text-center">
 
+    @if (!request()->is('cart'))
+
     <form action="/" method="GET" class="shop-search-form">
 
         <input
@@ -87,19 +104,10 @@
 
     </form>
 
+@endif
+
 </div>
 
-
-        <div class="col-md-4 col-lg-3 text-center text-lg-end">
-            <a href="/cart" class="text-muted d-inline-flex align-items-center position-relative">
-                <span class="rounded-circle btn-md-square border">
-                    <i class="fas fa-shopping-cart"></i>
-                </span>
-
-                <span class="cart-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger {{ $cartCount > 0 ? '' : 'd-none' }}">
-                    {{ $cartCount }}
-                </span>
-            </a>
         </div>
     </div>
 </div>
